@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Fares Hamadneh: cinematographer, camera operator and editor in Long Beach, CA. Selected short films, music videos, commercials and live work.">
+<meta property="og:title" content="Fares Hamadneh | Cinematographer &amp; Editor">
+<meta property="og:description" content="Selected short films, music videos, commercials and live work.">
+<meta property="og:image" content="https://i.ytimg.com/vi/XQ8lFZQVEg8/maxresdefault.jpg">
+<meta property="og:type" content="website">
+<title>Fares Hamadneh | Cinematographer &amp; Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a screening-room page. Oversized condensed name, the No. 01 film as a wide feature frame,
+   then the rest of the reel in a ranked grid, each card labeled like a camera slate. Dark-first. */
+:root {
+  --bg: #12100e;          /* warm low-key black, like the grade in the work */
+  --surface: #1c1916;
+  --line: #34302b;
+  --fg: #f1ebe3;
+  --muted: #a39a8f;
+  --accent: #f0a93b;      /* tungsten practical */
+  --accent-ink: #1a1206;
+  --shade: rgba(10,8,6,.62);
+  --display: "Big Shoulders Display", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f3efe9; --surface: #e9e3da; --line: #d3cabd; --fg: #1d1915; --muted: #6b6258;
+    --accent: #a8650a; --accent-ink: #fff8ee; --shade: rgba(20,14,8,.5); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f3efe9; --surface: #e9e3da; --line: #d3cabd; --fg: #1d1915; --muted: #6b6258;
+  --accent: #a8650a; --accent-ink: #fff8ee; --shade: rgba(20,14,8,.5); color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* Masthead */
+.mast { padding-block: clamp(28px, 6vw, 64px) clamp(20px, 4vw, 36px); display: grid; gap: 18px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.eyebrow .rec { color: var(--accent); display: inline-flex; align-items: center; gap: 8px; }
+.eyebrow .rec::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+h1 {
+  font-family: var(--display); font-weight: 900; text-transform: uppercase; margin: 0;
+  font-size: clamp(64px, 15vw, 196px); line-height: .82; letter-spacing: -.01em; text-wrap: balance;
+}
+h1 span { display: block; color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+.roles { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 62ch; }
+.roles b { color: var(--fg); font-weight: 600; }
+
+/* Feature */
+.feature { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: end; padding-block: 8px 40px; border-bottom: 1px solid var(--line); }
+.frame { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; background: var(--surface); text-decoration: none; }
+.frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; }
+.frame::after { /* 2.39:1 guides, like a monitor overlay */
+  content: ""; position: absolute; inset: 11.2% 0; border-block: 1px solid rgba(255,255,255,.18); pointer-events: none; opacity: 0; transition: opacity .3s;
+}
+.frame:hover::after, .frame:focus-visible::after { opacity: 1; }
+.frame:hover img, .frame:focus-visible img { transform: scale(1.03); filter: brightness(.82); }
+.play {
+  position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 10px;
+  background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: 12px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; padding: 9px 14px 9px 12px;
+}
+.play svg { width: 12px; height: 12px; fill: currentColor; }
+.feature-text { display: grid; gap: 14px; min-width: 0; padding-bottom: 4px; }
+.feature-text .no { font-family: var(--display); font-weight: 800; font-size: 72px; line-height: .8; color: var(--accent); }
+.feature-text h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 54px); line-height: .92; margin: 0; text-wrap: balance; }
+.feature-text p { margin: 0; color: var(--muted); max-width: 46ch; }
+
+/* Slate */
+.slate { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-family: var(--mono); font-size: 12px; margin: 0; }
+.slate dt { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+.slate dd { margin: 0; color: var(--fg); }
+
+/* Filters */
+.bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px 24px; padding-block: 34px 22px; }
+.bar h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 30px; letter-spacing: .02em; margin: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button {
+  font: 500 13px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+  background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 10px 13px; border-radius: 999px;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.filters button sup { font-size: 10px; margin-left: 4px; }
+.filters button:hover { color: var(--fg); border-color: var(--muted); }
+.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+/* Grid */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3vw, 34px) clamp(16px, 2.4vw, 28px); padding-bottom: 64px; }
+.card { display: grid; gap: 12px; text-decoration: none; min-width: 0; }
+.card .frame .play { left: 12px; bottom: 12px; padding: 7px 11px 7px 9px; font-size: 11px; opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; }
+.card:hover .play, .card:focus-visible .play { opacity: 1; transform: none; }
+.card .head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: baseline; }
+.card .no { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: .9; color: var(--accent); font-variant-numeric: tabular-nums; grid-row: span 2; }
+.card h4 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 25px; line-height: 1; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+.card .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.card .meta b { color: var(--fg); font-weight: 500; }
+.card:hover h4 { color: var(--accent); }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding-block: 40px 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; }
+footer h3 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 7vw, 84px); line-height: .85; margin: 0 0 18px; }
+.contact { display: grid; gap: 10px; font-family: var(--mono); font-size: 14px; }
+.contact .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.contact .label { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-size: 11px; width: 54px; }
+.contact .val { user-select: all; }
+.copy { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 6px 9px; border-radius: 999px; cursor: pointer; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.links a { font: 500 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 13px 16px; border: 1px solid var(--fg); }
+.links a.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.links a:hover { border-color: var(--accent); color: var(--accent); }
+.links a.primary:hover { color: var(--accent-ink); filter: brightness(1.08); }
+.fine { grid-column: 1 / -1; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+
+@media (max-width: 920px) {
+  .feature { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  footer { grid-template-columns: minmax(0, 1fr); }
+  h1 span { -webkit-text-stroke-width: 1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+button.frame { border: 0; padding: 0; margin: 0; width: 100%; cursor: pointer; color: inherit; font: inherit; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player::after { display: none; }
+.card:hover .play, .card .frame:focus-visible .play { opacity: 1; transform: none; }
+.card .meta a { color: var(--accent); text-decoration: none; }
+.card .meta a:hover { text-decoration: underline; }
+.yt { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); text-decoration: none; justify-self: start; }
+.yt:hover { text-decoration: underline; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="mast">
+    <div class="eyebrow"><span class="rec">Reel 2026</span><span>Long Beach, CA</span><span>B.A. Film &amp; TV Production, CSU Dominguez Hills</span></div>
+    <h1>Fares<span>Hamadneh</span></h1>
+    <div class="roles"><span><b>Cinematographer</b> / Director of Photography</span><span><b>Camera Operator</b></span><span><b>Editor</b></span></div>
+  </header>
+
+  <section class="feature" id="feature" aria-label="Featured project"></section>
+
+  <div class="bar">
+    <h3>The Reel</h3>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+  </div>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <footer>
+    <div>
+      <h3>Let&rsquo;s shoot<br>something.</h3>
+      <div class="contact">
+        <div class="row"><span class="label">Email</span><span class="val" id="email">fareshamadneh4@gmail.com</span><button class="copy" type="button" data-copy="email">Copy</button></div>
+        <div class="row"><span class="label">Phone</span><span class="val" id="phone">657-427-0078</span><button class="copy" type="button" data-copy="phone">Copy</button></div>
+      </div>
+    </div>
+    <div class="links">
+      <a class="primary" href="https://www.youtube.com/@fareshamadneh2313" target="_blank" rel="noopener">YouTube channel</a>
+      <a href="https://www.linkedin.com/in/fares-hamadneh-183472213" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="fine">Projects are numbered in order of the work I&rsquo;m proudest of. Click any still to play it right here.</p>
+  </footer>
+</div>
+
+<script>
+const CATS = [
+  { key: "all", label: "All" },
+  { key: "narrative", label: "Narrative" },
+  { key: "music", label: "Music" },
+  { key: "commercial", label: "Commercial & PSA" },
+  { key: "live", label: "Live & Stage" }
+];
+// Order = Fares's own ranking by quality. Keep it.
+const PROJECTS = [
+  { id: "XQ8lFZQVEg8", title: "All This Time, and Nothing", format: "Vertical short drama", role: "Solo project", cat: "narrative" },
+  { id: "FxaLpKIduik", title: "Suicide Prevention PSA", format: "Public service announcement", role: "Director of Photography", cat: "commercial" },
+  { id: "p483MmOt-1g", title: "Put It in Drive", format: "Short comedy drama", role: "Director of Photography", cat: "narrative" },
+  { id: "3Ioliif5Wjs", title: "Daylight", format: "Music video", role: "Director of Photography", cat: "music" },
+  { id: "uzzDwEbkhYU", title: "Let’s Circle Back", format: "Music video", role: "Assistant Camera", cat: "music" },
+  { id: "fUSCZIZkhF4", title: "Tradeswomen Archive 15th Anniversary", format: "Live event", role: "Camera Operator & Video Editor", cat: "live" },
+  { id: "yrhPbvo9YX0", title: "Ceremonies in Dark Old Men", format: "Stage play", role: "Director of Photography & Editor", cat: "live" },
+  { id: "7VS-cnOi5S4", title: "Edge of Discovery", format: "Short sci-fi drama", role: "VFX Assistant Editor", cat: "narrative" },
+  { id: "xzdCNLpOgkw", title: "Copycat", format: "Short drama", role: "Video Editor", cat: "narrative" },
+  { id: "Y2N3AujrWeI", title: "I Don’t Mind It", format: "Live song performance", role: "Director of Photography", cat: "music" },
+  { id: "I4sspkd1Ees", title: "Beat to My Song", format: "Short comedy", role: "Writer & Storyboard Artist", cat: "narrative" },
+  { id: "0eFzM5J7-_Q", title: "Skechers Ad", format: "Commercial", role: "Gaffer", cat: "commercial" },
+  { id: "OTt_dcLSuwE", title: "Transformer Skit", format: "Comedy skit", role: "Director of Photography & Actor", cat: "narrative", thumb: "hqdefault" }
+];
+const pad = n => String(n).padStart(2, "0");
+const watch = id => "https://www.youtube.com/watch?v=" + id;
+const thumb = p => "https://i.ytimg.com/vi/" + p.id + "/" + (p.thumb || "maxresdefault") + ".jpg";
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const catLabel = k => CATS.find(c => c.key === k).label;
+const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>';
+
+function frame(p, label, lazy) {
+  return '<button class="frame" type="button" data-id="' + p.id + '" aria-label="Play ' + esc(p.title) + '">' +
+    '<img ' + (lazy ? 'loading="lazy" ' : '') + 'src="' + thumb(p) + '" alt="Still from ' + esc(p.title) + '">' +
+    '<span class="play">' + PLAY + label + '</span></button>';
+}
+
+// Click a still to swap in the YouTube player (keeps the page fast: no player loads until asked).
+document.addEventListener("click", e => {
+  const b = e.target.closest("button.frame");
+  if (!b) return;
+  const p = PROJECTS.find(x => x.id === b.dataset.id);
+  const box = document.createElement("div");
+  box.className = "frame player";
+  box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + p.id + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(p.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  b.replaceWith(box);
+});
+
+// Feature: No. 01
+const f = PROJECTS[0];
+document.getElementById("feature").innerHTML = frame(f, "Watch the film", false) +
+  '<div class="feature-text"><div class="no">01</div><h2>' + esc(f.title) + '</h2>' +
+    '<p>A vertical short drama made as a solo project: every role on set and in the edit, start to finish.</p>' +
+    '<dl class="slate"><dt>Format</dt><dd>' + f.format + '</dd><dt>Role</dt><dd>' + f.role + '</dd><dt>Category</dt><dd>' + catLabel(f.cat) + '</dd></dl>' +
+    '<a class="yt" href="' + watch(f.id) + '" target="_blank" rel="noopener">Open on YouTube &#8599;</a></div>';
+
+// Filters
+const filtersEl = document.getElementById("filters");
+filtersEl.innerHTML = CATS.map(c => {
+  const n = c.key === "all" ? PROJECTS.length : PROJECTS.filter(p => p.cat === c.key).length;
+  return '<button type="button" id="f-' + c.key + '" data-cat="' + c.key + '" aria-pressed="false">' + esc(c.label) + '<sup>' + n + '</sup></button>';
+}).join("");
+
+const gridEl = document.getElementById("grid");
+function render(cat) {
+  const list = PROJECTS.map((p, i) => ({ ...p, rank: i + 1 }))
+    .filter(p => cat === "all" ? p.rank !== 1 : p.cat === cat);
+  gridEl.innerHTML = list.map(p =>
+    '<article class="card">' + frame(p, "Play", true) +
+      '<div class="head"><span class="no">' + pad(p.rank) + '</span><h4>' + esc(p.title) + '</h4>' +
+      '<span class="meta"><b>' + esc(p.role) + '</b> &middot; ' + esc(p.format) + ' &middot; <a href="' + watch(p.id) + '" target="_blank" rel="noopener">YouTube &#8599;</a></span></div></article>'
+  ).join("");
+  filtersEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+}
+filtersEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) render(b.dataset.cat); });
+const h = location.hash.slice(1);
+render(CATS.some(c => c.key === h) ? h : "all");
+
+// Copy buttons
+document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
+  const el = document.getElementById(btn.dataset.copy);
+  const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1600); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; setTimeout(() => btn.textContent = "Copy", 1600); };
+  try { navigator.clipboard.writeText(el.textContent).then(done, fallback); } catch (e) { fallback(); }
+}));
+</script>
+</body>
+</html>

@@ -1,279 +1,394 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Fares Hamadneh: cinematographer, camera operator and editor in Long Beach, CA. Selected short films, music videos, commercials and live work.">
-<meta property="og:title" content="Fares Hamadneh | Cinematographer &amp; Editor">
-<meta property="og:description" content="Selected short films, music videos, commercials and live work.">
-<meta property="og:image" content="https://i.ytimg.com/vi/XQ8lFZQVEg8/maxresdefault.jpg">
-<meta property="og:type" content="website">
-<title>Fares Hamadneh | Cinematographer &amp; Editor</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fares Hamadneh — Cinematographer / DP · Camera Operator · Editor · Live Host</title>
+<meta name="description" content="Portfolio of Fares Hamadneh: DP, camera operator for Vlad & Chris (113M+ views across 14 highlighted long-form videos), product videographer and TikTok Shop live host ($10,011 GMV). Southern California.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: a screening-room page. Oversized condensed name, the No. 01 film as a wide feature frame,
-   then the rest of the reel in a ranked grid, each card labeled like a camera slate. Dark-first. */
-:root {
-  --bg: #12100e;          /* warm low-key black, like the grade in the work */
-  --surface: #1c1916;
-  --line: #34302b;
-  --fg: #f1ebe3;
-  --muted: #a39a8f;
-  --accent: #f0a93b;      /* tungsten practical */
-  --accent-ink: #1a1206;
-  --shade: rgba(10,8,6,.62);
-  --display: "Big Shoulders Display", "Oswald", "Arial Narrow", Impact, sans-serif;
-  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #f3efe9; --surface: #e9e3da; --line: #d3cabd; --fg: #1d1915; --muted: #6b6258;
-    --accent: #a8650a; --accent-ink: #fff8ee; --shade: rgba(20,14,8,.5); color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --bg: #f3efe9; --surface: #e9e3da; --line: #d3cabd; --fg: #1d1915; --muted: #6b6258;
-  --accent: #a8650a; --accent-ink: #fff8ee; --shade: rgba(20,14,8,.5); color-scheme: light;
-}
-* { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-.wrap {
-  max-width: 1240px; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
-/* Masthead */
-.mast { padding-block: clamp(28px, 6vw, 64px) clamp(20px, 4vw, 36px); display: grid; gap: 18px; }
-.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.eyebrow .rec { color: var(--accent); display: inline-flex; align-items: center; gap: 8px; }
-.eyebrow .rec::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-h1 {
-  font-family: var(--display); font-weight: 900; text-transform: uppercase; margin: 0;
-  font-size: clamp(64px, 15vw, 196px); line-height: .82; letter-spacing: -.01em; text-wrap: balance;
-}
-h1 span { display: block; color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
-.roles { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 62ch; }
-.roles b { color: var(--fg); font-weight: 600; }
-
-/* Feature */
-.feature { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: end; padding-block: 8px 40px; border-bottom: 1px solid var(--line); }
-.frame { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; background: var(--surface); text-decoration: none; }
-.frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; }
-.frame::after { /* 2.39:1 guides, like a monitor overlay */
-  content: ""; position: absolute; inset: 11.2% 0; border-block: 1px solid rgba(255,255,255,.18); pointer-events: none; opacity: 0; transition: opacity .3s;
-}
-.frame:hover::after, .frame:focus-visible::after { opacity: 1; }
-.frame:hover img, .frame:focus-visible img { transform: scale(1.03); filter: brightness(.82); }
-.play {
-  position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 10px;
-  background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: 12px; font-weight: 500;
-  letter-spacing: .1em; text-transform: uppercase; padding: 9px 14px 9px 12px;
-}
-.play svg { width: 12px; height: 12px; fill: currentColor; }
-.feature-text { display: grid; gap: 14px; min-width: 0; padding-bottom: 4px; }
-.feature-text .no { font-family: var(--display); font-weight: 800; font-size: 72px; line-height: .8; color: var(--accent); }
-.feature-text h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 54px); line-height: .92; margin: 0; text-wrap: balance; }
-.feature-text p { margin: 0; color: var(--muted); max-width: 46ch; }
-
-/* Slate */
-.slate { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-family: var(--mono); font-size: 12px; margin: 0; }
-.slate dt { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
-.slate dd { margin: 0; color: var(--fg); }
-
-/* Filters */
-.bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px 24px; padding-block: 34px 22px; }
-.bar h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 30px; letter-spacing: .02em; margin: 0; }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters button {
-  font: 500 13px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
-  background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 10px 13px; border-radius: 999px;
-  transition: color .2s, border-color .2s, background .2s;
-}
-.filters button sup { font-size: 10px; margin-left: 4px; }
-.filters button:hover { color: var(--fg); border-color: var(--muted); }
-.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-
-/* Grid */
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3vw, 34px) clamp(16px, 2.4vw, 28px); padding-bottom: 64px; }
-.card { display: grid; gap: 12px; text-decoration: none; min-width: 0; }
-.card .frame .play { left: 12px; bottom: 12px; padding: 7px 11px 7px 9px; font-size: 11px; opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; }
-.card:hover .play, .card:focus-visible .play { opacity: 1; transform: none; }
-.card .head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: baseline; }
-.card .no { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: .9; color: var(--accent); font-variant-numeric: tabular-nums; grid-row: span 2; }
-.card h4 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 25px; line-height: 1; margin: 0; letter-spacing: .01em; text-wrap: balance; }
-.card .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
-.card .meta b { color: var(--fg); font-weight: 500; }
-.card:hover h4 { color: var(--accent); }
-
-/* Footer */
-footer { border-top: 1px solid var(--line); padding-block: 40px 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; }
-footer h3 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 7vw, 84px); line-height: .85; margin: 0 0 18px; }
-.contact { display: grid; gap: 10px; font-family: var(--mono); font-size: 14px; }
-.contact .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.contact .label { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-size: 11px; width: 54px; }
-.contact .val { user-select: all; }
-.copy { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 6px 9px; border-radius: 999px; cursor: pointer; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; }
-.links a { font: 500 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; padding: 13px 16px; border: 1px solid var(--fg); }
-.links a.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.links a:hover { border-color: var(--accent); color: var(--accent); }
-.links a.primary:hover { color: var(--accent-ink); filter: brightness(1.08); }
-.fine { grid-column: 1 / -1; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .06em; }
-
-@media (max-width: 920px) {
-  .feature { grid-template-columns: minmax(0, 1fr); }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 560px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
-  footer { grid-template-columns: minmax(0, 1fr); }
-  h1 span { -webkit-text-stroke-width: 1px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-}
-button.frame { border: 0; padding: 0; margin: 0; width: 100%; cursor: pointer; color: inherit; font: inherit; }
-.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.player::after { display: none; }
-.card:hover .play, .card .frame:focus-visible .play { opacity: 1; transform: none; }
-.card .meta a { color: var(--accent); text-decoration: none; }
-.card .meta a:hover { text-decoration: underline; }
-.yt { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); text-decoration: none; justify-self: start; }
-.yt:hover { text-decoration: underline; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; }
-img { max-width: 100%; }
-</style>
-</head>
-<body>
-
-<div class="wrap">
-  <header class="mast">
-    <div class="eyebrow"><span class="rec">Reel 2026</span><span>Long Beach, CA</span><span>B.A. Film &amp; TV Production, CSU Dominguez Hills</span></div>
-    <h1>Fares<span>Hamadneh</span></h1>
-    <div class="roles"><span><b>Cinematographer</b> / Director of Photography</span><span><b>Camera Operator</b></span><span><b>Editor</b></span></div>
-  </header>
-
-  <section class="feature" id="feature" aria-label="Featured project"></section>
-
-  <div class="bar">
-    <h3>The Reel</h3>
-    <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
-  </div>
-
-  <section class="grid" id="grid" aria-live="polite"></section>
-
-  <footer>
-    <div>
-      <h3>Let&rsquo;s shoot<br>something.</h3>
-      <div class="contact">
-        <div class="row"><span class="label">Email</span><span class="val" id="email">fareshamadneh4@gmail.com</span><button class="copy" type="button" data-copy="email">Copy</button></div>
-        <div class="row"><span class="label">Phone</span><span class="val" id="phone">657-427-0078</span><button class="copy" type="button" data-copy="phone">Copy</button></div>
-      </div>
-    </div>
-    <div class="links">
-      <a class="primary" href="https://www.youtube.com/@fareshamadneh2313" target="_blank" rel="noopener">YouTube channel</a>
-      <a href="https://www.linkedin.com/in/fares-hamadneh-183472213" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-    <p class="fine">Projects are numbered in order of the work I&rsquo;m proudest of. Click any still to play it right here.</p>
-  </footer>
+:root{--bg:#f4f1ea;--ink:#141310;--muted:#6d675c;--orange:#a85b00;--line:#d8d2c4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+a{color:var(--orange)}a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.cond{font-family:Oswald,"Arial Narrow",Impact,sans-serif;text-transform:uppercase}
+.mono,.meta,.links,.crosslinks,.pills button{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+header{padding:28px 0 8px}
+.topline{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.topline .dot{color:var(--orange)}
+h1{margin:10px 0 0;line-height:.92;font-weight:700;letter-spacing:.01em}
+h1 .solid{display:block;font-size:clamp(64px,13vw,168px)}
+h1 .outline{display:block;font-size:clamp(52px,11.2vw,146px);color:transparent;-webkit-text-stroke:2px var(--ink)}
+.roles{display:flex;flex-wrap:wrap;gap:6px 34px;font-size:clamp(16px,2.4vw,22px);margin:18px 0 6px}
+.roles b{font-weight:700}.roles span{color:#4c473e}
+.crosslinks{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:16px}
+.crosslinks a{color:var(--ink);text-decoration:none}.crosslinks a:hover{color:var(--orange)}
+.brag{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
+.brag div{padding:22px 18px 22px 0}.brag .n{display:block;font-size:clamp(34px,5vw,58px);color:var(--orange);line-height:1}
+.brag .l{color:var(--muted);font-size:14px}
+section{padding:44px 0 8px}h2{font-size:clamp(34px,5vw,54px);margin:0 0 6px;line-height:1}
+.sub{color:var(--muted);max-width:75ch;margin:0 0 20px}
+.reelvideo{width:100%;aspect-ratio:16/9;background:#000;display:block;border:0}
+.caption{color:var(--muted);font-size:14px;margin-top:8px}
+.featured{display:grid;grid-template-columns:1.9fr 1fr;gap:clamp(20px,4vw,48px);align-items:start;border-bottom:1px solid var(--line);padding-bottom:40px}
+.num{font-family:Oswald,"Arial Narrow",Impact,sans-serif;color:var(--orange);font-weight:600}
+.featured .num{font-size:clamp(56px,7vw,92px);line-height:.95;display:block}
+.featured h2{font-size:clamp(34px,4.6vw,56px)}
+.kv{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:grid;grid-template-columns:110px 1fr;gap:6px 16px;margin:18px 0}
+.kv dt{color:var(--muted)}.kv dd{margin:0;text-transform:none;letter-spacing:0}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.yt .play{position:absolute;left:16px;bottom:16px;background:var(--orange);color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.18em;padding:10px 16px}
+.yt:hover .play{background:var(--ink)}
+.yt iframe,.card iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 28px}
+.pills button{background:transparent;border:1px solid #b9b2a2;border-radius:999px;padding:9px 18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.pills button sup{color:var(--orange)}
+.pills button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pills button[aria-pressed="true"] sup{color:#f0b269}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 28px}
+.card[hidden]{display:none}
+.card .still{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#111}
+.card video.still{object-fit:contain}
+.placeholder{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#e9e3d5,#e9e3d5 14px,#ded5c2 14px,#ded5c2 28px)!important;color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.cardhead{display:flex;gap:14px;align-items:baseline;margin-top:12px}
+.cardhead .num{font-size:36px;line-height:1}
+.card h3{font-family:Oswald,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;font-size:25px;line-height:1.08;margin:0;font-weight:600}
+.meta{font-size:12.5px;color:var(--muted);margin:8px 0 4px}.meta strong{color:var(--ink)}
+.note{color:#454138;margin:4px 0;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:8px 0 0}
+.links a{text-decoration:none}.links a:hover{text-decoration:underline}
+.orange{color:var(--orange)}
+.vladgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px}
+.vladrow{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:start}
+.vladrow h4{margin:0;font-size:17px;line-height:1.3}
+.vladrow .yt .play{left:8px;bottom:8px;padding:5px 9px;font-size:11px}
+.hostgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.hostgrid figure{margin:0}.hostgrid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;display:block;background:#111}
+.hostgrid figcaption{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.logimg{width:100%;display:block;margin-top:22px;border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:10px 0 48px}
+footer .big{font-size:clamp(40px,7vw,84px);line-height:.95;margin:26px 0 8px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.featured{grid-template-columns:1fr}.vladgrid{grid-template-columns:1fr}.brag{grid-template-columns:1fr 1fr}.hostgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hostgrid{grid-template-columns:1fr}.vladrow{grid-template-columns:130px 1fr}h1 .outline{-webkit-text-stroke:1.4px var(--ink)}}
+.statbadges{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin:22px 0}
+.statbadges div{padding:18px;border-right:1px solid var(--line)}.statbadges div:last-child{border-right:0}
+.statbadges .n{display:block;font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:clamp(28px,4vw,44px);color:var(--orange);line-height:1}
+.statbadges .l{color:var(--muted);font-size:13px}
+.hostvideos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0}
+.hostvideos figure,.btsgrid figure{margin:0}
+.hostvideos video{width:100%;aspect-ratio:4/5;object-fit:contain;background:#000;display:block}
+.hostvideos figcaption,.btsgrid figcaption{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.btsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.btsgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#111}
+.vladmore{color:var(--muted);max-width:90ch}
+@media(max-width:900px){.statbadges{grid-template-columns:1fr 1fr}.btsgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.hostvideos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body id="top"><div class="wrap">
+<header>
+<p class="topline mono"><span><span class="dot">●</span> Reel 2026</span><span>Long Beach, CA</span><span>B.A. Film &amp; TV Production, CSU Dominguez Hills</span></p>
+<h1 class="cond"><span class="solid">Fares</span><span class="outline">Hamadneh</span></h1>
+<p class="roles"><span><b>Cinematographer</b> / Director of Photography</span><b>Camera Operator</b><b>Editor</b><b>Live Host</b></p>
+<nav class="crosslinks" aria-label="Fares Hamadneh links">
+<a href="resume-v5.pdf">Résumé</a>
+<a href="#top">Portfolio</a>
+<a href="https://www.linkedin.com/in/fares-hamadneh-183472213" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a href="https://www.youtube.com/@fareshamadneh2313" target="_blank" rel="noopener">YouTube ↗</a>
+<a href="https://www.instagram.com/chillfares" target="_blank" rel="noopener">Instagram @chillfares ↗</a>
+</nav>
+<div class="brag cond">
+<div><span class="n">113M+</span><span class="l">views across 14 highlighted Vlad &amp; Chris long-form videos (113,177,412 as of December 2026), including three 10M+ videos — camera / pre-production on the channel since July 2025</span></div>
+<div><span class="n">$10,011</span><span class="l">GMV hosting Wolfpak TikTok Shop livestreams · 229 orders · ~$292/hr</span></div>
+<div><span class="n">6 Years</span><span class="l">narrative, music video, product, live events &amp; livestream selling</span></div>
+<div><span class="n">28</span><span class="l">credits below, ranked — click any thumbnail to play in-page</span></div>
 </div>
+</header>
 
+<section aria-labelledby="reel-h">
+<h2 id="reel-h" class="cond">The Homepage Reel</h2>
+<p class="sub">One mixed-projects reel — job title and company overlaid on each clip.</p>
+<!-- Homepage reel v5 web encode (13MB, 720p); full-quality master in hidden_files/reels-v5/homepage-reel-16x9.mp4. -->
+<video class="reelvideo" id="homepage-reel" controls preload="metadata" poster="portfolio-assets/homepage-reel-poster.jpg" src="portfolio-assets/homepage-reel-web.mp4" aria-label="Fares Hamadneh homepage showreel">Your browser does not support embedded video.</video>
+<p class="caption">Showreel — narrative, music, product, camera operation, live events, and livestream hosting.</p>
+</section>
+
+<section class="featured" aria-labelledby="feat-h">
+<div><button type="button" class="yt big" data-yt="XQ8lFZQVEg8" aria-label="Play All This Time, and Nothing in page"><img loading="lazy" src="https://i.ytimg.com/vi/XQ8lFZQVEg8/hqdefault.jpg" alt="All This Time, and Nothing thumbnail"><span class="play">▶</span></button></div>
+<div><span class="num">01</span>
+<h2 id="feat-h" class="cond">All This Time,<br>and Nothing</h2>
+<p>A vertical short drama made as a solo project: every role on set and in the edit, start to finish.</p>
+<dl class="kv"><dt>Format</dt><dd>Vertical short drama</dd><dt>Role</dt><dd>Solo project — all roles</dd><dt>Category</dt><dd>Narrative</dd><dt>Date</dt><dd>July 2025</dd></dl>
+<p class="links"><a href="https://www.youtube.com/watch?v=XQ8lFZQVEg8" target="_blank" rel="noopener">Open on YouTube ↗</a></p>
+</div></section>
+
+<section id="work" aria-labelledby="work-h">
+<h2 id="work-h" class="cond">The Reel — All Work</h2>
+<p class="sub">28 credits, ranked. Filter by category; every thumbnail plays in-page.</p>
+<div class="pills" role="group" aria-label="Filter work by category"><button type="button" data-filter="all" aria-pressed="true">All <sup>28</sup></button><button type="button" data-filter="narrative" aria-pressed="false">Narrative <sup>11</sup></button><button type="button" data-filter="music" aria-pressed="false">Music <sup>4</sup></button><button type="button" data-filter="product" aria-pressed="false">Product / Commercial <sup>4</sup></button><button type="button" data-filter="camera" aria-pressed="false">Camera Op / YouTube <sup>2</sup></button><button type="button" data-filter="live" aria-pressed="false">Live & Stage <sup>5</sup></button><button type="button" data-filter="livestream" aria-pressed="false">Livestream / Social <sup>3</sup></button></div>
+<div class="grid">
+<article class="card" data-cat="narrative">
+<button type="button" class="yt" data-yt="XQ8lFZQVEg8" aria-label="Play All This Time, and Nothing in page"><img loading="lazy" src="https://i.ytimg.com/vi/XQ8lFZQVEg8/hqdefault.jpg" alt="All This Time, and Nothing thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">01</span><h3>All This Time, and Nothing</h3></div>
+<p class="meta"><strong>Solo project — all roles</strong> · Narrative · July 2025</p>
+<p class="note">Vertical short drama made solo: every role on set and in the edit, start to finish.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=XQ8lFZQVEg8" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="narrative">
+<video class="still" controls preload="metadata" poster="portfolio-assets/time-warden-poster.jpg" src="portfolio-assets/time-warden-clip.mp4" aria-label="Time Warden clip"></video>
+<div class="cardhead"><span class="num">02</span><h3>Time Warden</h3></div>
+<p class="meta"><strong>Director of Photography</strong> · Narrative · December 2025 – February 2026</p>
+<p class="note">Black Crow Film Productions (Jeric Vaflor). Test shoots through principal photography.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=6MBX3fFBnPU" target="_blank" rel="noopener">Open on YouTube ↗</a><a href="https://youtu.be/5hSAMcK_JuU" target="_blank" rel="noopener">Test shoot ↗</a></p></article>
+<article class="card" data-cat="narrative">
+<button type="button" class="yt" data-yt="CVsrbSpJCX8" aria-label="Play The Lesbian Homie — Season 4 in page"><img loading="lazy" src="https://i.ytimg.com/vi/CVsrbSpJCX8/hqdefault.jpg" alt="The Lesbian Homie — Season 4 thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">03</span><h3>The Lesbian Homie — Season 4</h3></div>
+<p class="meta"><strong>Production Assistant</strong> · Narrative · February 2025</p>
+<p class="note">Bigg Jah series — trailer above; full season streaming. Credit in the end roll.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=CVsrbSpJCX8" target="_blank" rel="noopener">Open on YouTube ↗</a><a href="https://www.youtube.com/playlist?list=PLte6DHp9653th580mgSj7ycMlgNTRs8YY" target="_blank" rel="noopener">Full season playlist ↗</a><a href="https://tubitv.com/series/300000797/the-lesbian-homie/season-4" target="_blank" rel="noopener">Tubi ↗</a></p></article>
+<article class="card" data-cat="music">
+<button type="button" class="yt" data-yt="uzzDwEbkhYU" aria-label="Play Let&#x27;s Circle Back in page"><img loading="lazy" src="https://i.ytimg.com/vi/uzzDwEbkhYU/hqdefault.jpg" alt="Let&#x27;s Circle Back thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">04</span><h3>Let&#x27;s Circle Back</h3></div>
+<p class="meta"><strong>Assistant Camera</strong> · Music · October 2024</p>
+<p class="note">Mailroom music video.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=uzzDwEbkhYU" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="music">
+<button type="button" class="yt" data-yt="3Ioliif5Wjs" aria-label="Play Daylight in page"><img loading="lazy" src="https://i.ytimg.com/vi/3Ioliif5Wjs/hqdefault.jpg" alt="Daylight thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">05</span><h3>Daylight</h3></div>
+<p class="meta"><strong>Director of Photography</strong> · Music · February 2025</p>
+<p class="note">Music video.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=3Ioliif5Wjs" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="camera">
+<button type="button" class="yt" data-yt="aqsNLRm0Pg8" aria-label="Play Vlad &amp; Chris — Last To Leave Minecraft Bunker in page"><img loading="lazy" src="https://i.ytimg.com/vi/aqsNLRm0Pg8/hqdefault.jpg" alt="Vlad &amp; Chris — Last To Leave Minecraft Bunker thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">06</span><h3>Vlad &amp; Chris</h3></div>
+<p class="meta"><strong>Camera Operator · PA · Pre-Production</strong> · Camera Op / YouTube · July 2025 – Present</p>
+<p class="note">Camera operator, PA, and pre-production — sourcing, set design, lighting, props, and camera — on Vlad &amp; Chris videos since July 2025. Top 14 highlighted long-form videos total 113M+ views, including three 10M+ videos. See spotlight below.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=aqsNLRm0Pg8" target="_blank" rel="noopener">Open on YouTube ↗</a><a href="https://www.youtube.com/@vladandchris1" target="_blank" rel="noopener">Channel ↗</a></p></article>
+<article class="card" data-cat="livestream">
+<video class="still" controls preload="metadata" poster="portfolio-assets/wolfpak-hosting-poster.jpg" src="portfolio-assets/wolfpak-hosting.mp4" aria-label="Fares hosting a Wolfpak TikTok Shop livestream"></video>
+<div class="cardhead"><span class="num">07</span><h3>Wolfpak — TikTok Shop Livestreams</h3></div>
+<p class="meta"><strong>TikTok Live Host</strong> · Livestream / Social · November – December 2026</p>
+<p class="note">$10,011 GMV · 229 orders · ~$292/hr across 9 tracked shifts. Hosting, demos, giveaways, auctions — plus camera, lighting, audio, and set. Hosting clip above; full hosting spotlight below.</p>
+<p class="links"></p></article>
+<article class="card" data-cat="product livestream">
+<button type="button" class="yt" data-yt="iaSjvKDhimU" aria-label="Play Vanessa Rosella — Product Videos &amp; Livestreams in page"><img loading="lazy" src="https://i.ytimg.com/vi/iaSjvKDhimU/hqdefault.jpg" alt="Vanessa Rosella — Product Videos &amp; Livestreams thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">08</span><h3>Vanessa Rosella — Product Videos &amp; Livestreams</h3></div>
+<p class="meta"><strong>Social Media Specialist &amp; Product Videographer</strong> · Product / Commercial · Livestream / Social · August 2022 – October 2026</p>
+<p class="note">Scripting, filming, set design, editing, scoring, and TikTok Shop live hosting for tote bags, glassware, and gift bundles.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=iaSjvKDhimU" target="_blank" rel="noopener">Open on YouTube ↗</a><a href="https://www.youtube.com/playlist?list=PLuPCOBqV7JlCHBiLt2tyVQ30ByZ8FefJd" target="_blank" rel="noopener">Product Videos playlist ↗</a></p></article>
+<article class="card" data-cat="live">
+<video class="still" controls preload="metadata" poster="portfolio-assets/healthcorps-poster.jpg" src="portfolio-assets/healthcorps-11-kendall-williamson-fireside.mp4" aria-label="HealthCorps summit fireside chat clip"></video>
+<div class="cardhead"><span class="num">09</span><h3>HealthCorps × Children&#x27;s Hospital Los Angeles</h3></div>
+<p class="meta"><strong>Videographer / Camera Operator</strong> · Live &amp; Stage · April 2026</p>
+<p class="note">2nd Annual Youth Leadership Summit — 115 students, 14 panels. Camera footage purposed for social deliverables; summit-day clips play in-page below.</p>
+<p class="links"><a href="https://www.instagram.com/healthcorpsla" target="_blank" rel="noopener">Instagram @healthcorpsla ↗</a><a href="https://www.instagram.com/reel/DY08FngxbMj/" target="_blank" rel="noopener">Recap reel ↗</a><a href="https://www.instagram.com/p/DXZyD2zGJEs/" target="_blank" rel="noopener">Recap carousel ↗</a></p></article>
+<article class="card" data-cat="product">
+<button type="button" class="yt" data-yt="FxaLpKIduik" aria-label="Play Suicide Prevention PSA in page"><img loading="lazy" src="https://i.ytimg.com/vi/FxaLpKIduik/hqdefault.jpg" alt="Suicide Prevention PSA thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">10</span><h3>Suicide Prevention PSA</h3></div>
+<p class="meta"><strong>Director of Photography</strong> · Product / Commercial · March 2024</p>
+<p class="note">Public service announcement.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=FxaLpKIduik" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="narrative">
+<button type="button" class="yt" data-yt="p483MmOt-1g" aria-label="Play Put It in Drive in page"><img loading="lazy" src="https://i.ytimg.com/vi/p483MmOt-1g/hqdefault.jpg" alt="Put It in Drive thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">11</span><h3>Put It in Drive</h3></div>
+<p class="meta"><strong>Director of Photography</strong> · Narrative · June 2024</p>
+<p class="note">Short comedy drama.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=p483MmOt-1g" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="live">
+<button type="button" class="yt" data-yt="zxY0A5xtdvw" aria-label="Play Diversity — Live at Cochran Club in page"><img loading="lazy" src="https://i.ytimg.com/vi/zxY0A5xtdvw/hqdefault.jpg" alt="Diversity — Live at Cochran Club thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">12</span><h3>Diversity — Live at Cochran Club</h3></div>
+<p class="meta"><strong>Videographer</strong> · Live &amp; Stage · September 2026</p>
+<p class="note">Live performance, credited in description.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=zxY0A5xtdvw" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="narrative">
+<button type="button" class="yt" data-yt="uyj5HMgc4pQ" aria-label="Play Kuttay Ki Dum in page"><img loading="lazy" src="https://i.ytimg.com/vi/uyj5HMgc4pQ/hqdefault.jpg" alt="Kuttay Ki Dum thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">13</span><h3>Kuttay Ki Dum</h3></div>
+<p class="meta"><strong>Grip Swing · Equipment Truck Driver</strong> · Narrative · 2025</p>
+<p class="note">Short film, credited.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=uyj5HMgc4pQ" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="livestream">
+<img class="still" loading="lazy" src="portfolio-assets/jivago-host.jpg" alt="Fares hosting a live selling stream with products on display">
+<div class="cardhead"><span class="num">14</span><h3>Jivago Brands — Live Selling</h3></div>
+<p class="meta"><strong>Live Selling Host / Operator</strong> · Livestream / Social · July – August 2026</p>
+<p class="note">Live e-commerce selling on Whatnot and TikTok. Host photo below.</p>
+<p class="links"></p></article>
+<article class="card" data-cat="product">
+<button type="button" class="yt" data-yt="OZ87dLl5Sk8" aria-label="Play Bare Cotton Corp — Towel Product Videos in page"><img loading="lazy" src="https://i.ytimg.com/vi/OZ87dLl5Sk8/hqdefault.jpg" alt="Bare Cotton Corp — Towel Product Videos thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">15</span><h3>Bare Cotton Corp — Towel Product Videos</h3></div>
+<p class="meta"><strong>Product Videographer (solo production)</strong> · Product / Commercial · October 2020 – August 2022</p>
+<p class="note">Solo production: scripting, filming, set design, editing, scoring.</p>
+<p class="links"><a href="https://barecotton.com" target="_blank" rel="noopener">barecotton.com ↗</a><a href="https://www.youtube.com/watch?v=OZ87dLl5Sk8" target="_blank" rel="noopener">Open on YouTube ↗</a><a href="https://www.youtube.com/playlist?list=PLuPCOBqV7JlCHBiLt2tyVQ30ByZ8FefJd" target="_blank" rel="noopener">Product Videos playlist ↗</a></p></article>
+<article class="card" data-cat="product">
+<button type="button" class="yt" data-yt="0eFzM5J7-_Q" aria-label="Play Skechers Ad (Spec) in page"><img loading="lazy" src="https://i.ytimg.com/vi/0eFzM5J7-_Q/hqdefault.jpg" alt="Skechers Ad (Spec) thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">16</span><h3>Skechers Ad (Spec)</h3></div>
+<p class="meta"><strong>Gaffer</strong> · Product / Commercial · July 2025</p>
+<p class="note">Spec commercial.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=0eFzM5J7-_Q" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="live">
+<button type="button" class="yt" data-yt="yrhPbvo9YX0" aria-label="Play Ceremonies in Dark Old Men in page"><img loading="lazy" src="https://i.ytimg.com/vi/yrhPbvo9YX0/hqdefault.jpg" alt="Ceremonies in Dark Old Men thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">17</span><h3>Ceremonies in Dark Old Men</h3></div>
+<p class="meta"><strong>Director of Photography &amp; Editor</strong> · Live &amp; Stage · March 2026</p>
+<p class="note">CSUDH Theatre stage play.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=yrhPbvo9YX0" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="live">
+<button type="button" class="yt" data-yt="fUSCZIZkhF4" aria-label="Play Tradeswomen Archive 15th Anniversary in page"><img loading="lazy" src="https://i.ytimg.com/vi/fUSCZIZkhF4/hqdefault.jpg" alt="Tradeswomen Archive 15th Anniversary thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">18</span><h3>Tradeswomen Archive 15th Anniversary</h3></div>
+<p class="meta"><strong>Camera Operator &amp; Video Editor</strong> · Live &amp; Stage · February 2024</p>
+<p class="note">Live event, CSUDH University Library.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=fUSCZIZkhF4" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="music">
+<button type="button" class="yt" data-yt="Y2N3AujrWeI" aria-label="Play I Don&#x27;t Mind It in page"><img loading="lazy" src="https://i.ytimg.com/vi/Y2N3AujrWeI/hqdefault.jpg" alt="I Don&#x27;t Mind It thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">19</span><h3>I Don&#x27;t Mind It</h3></div>
+<p class="meta"><strong>Director of Photography</strong> · Music · October 2022</p>
+<p class="note">Live song performance.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=Y2N3AujrWeI" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="narrative">
+<button type="button" class="yt" data-yt="OTt_dcLSuwE" aria-label="Play Transformer Skit in page"><img loading="lazy" src="https://i.ytimg.com/vi/OTt_dcLSuwE/hqdefault.jpg" alt="Transformer Skit thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">20</span><h3>Transformer Skit</h3></div>
+<p class="meta"><strong>Director of Photography &amp; Actor</strong> · Narrative · August 2025</p>
+<p class="note">Comedy skit.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=OTt_dcLSuwE" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="narrative">
+<button type="button" class="yt" data-yt="xzdCNLpOgkw" aria-label="Play Copycat in page"><img loading="lazy" src="https://i.ytimg.com/vi/xzdCNLpOgkw/hqdefault.jpg" alt="Copycat thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">21</span><h3>Copycat</h3></div>
+<p class="meta"><strong>Video Editor</strong> · Narrative · May 2021</p>
+<p class="note">Short film.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=xzdCNLpOgkw" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="narrative">
+<button type="button" class="yt" data-yt="7VS-cnOi5S4" aria-label="Play Edge of Discovery in page"><img loading="lazy" src="https://i.ytimg.com/vi/7VS-cnOi5S4/hqdefault.jpg" alt="Edge of Discovery thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">22</span><h3>Edge of Discovery</h3></div>
+<p class="meta"><strong>VFX Assistant Editor</strong> · Narrative · December 2024</p>
+<p class="note">Short sci-fi drama.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=7VS-cnOi5S4" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="narrative">
+<button type="button" class="yt" data-yt="I4sspkd1Ees" aria-label="Play Beat to My Song in page"><img loading="lazy" src="https://i.ytimg.com/vi/I4sspkd1Ees/hqdefault.jpg" alt="Beat to My Song thumbnail"><span class="play">▶</span></button>
+<div class="cardhead"><span class="num">23</span><h3>Beat to My Song</h3></div>
+<p class="meta"><strong>Writer &amp; Storyboard Artist</strong> · Narrative · May 2021</p>
+<p class="note">Short film.</p>
+<p class="links"><a href="https://www.youtube.com/watch?v=I4sspkd1Ees" target="_blank" rel="noopener">Open on YouTube ↗</a></p></article>
+<article class="card" data-cat="narrative">
+<video class="still" controls preload="metadata" poster="portfolio-assets/side-piece-poster.jpg" src="portfolio-assets/side-piece-reel.mp4" aria-label="Side Piece clip"></video>
+<div class="cardhead"><span class="num">24</span><h3>Side Piece</h3></div>
+<p class="meta"><strong>Director of Photography</strong> · Narrative · January 2025</p>
+<p class="note">Short clip from the raw footage, plays in-page. Full edit in progress.</p>
+<p class="links"></p></article>
+<article class="card" data-cat="camera">
+<video class="still" controls preload="metadata" poster="portfolio-assets/west-hollywood-poster.jpg" src="portfolio-assets/west-hollywood-reel.mp4" aria-label="West Hollywood spicy chip challenge clip"></video>
+<div class="cardhead"><span class="num">25</span><h3>West Hollywood — Spicy Chip Challenge</h3></div>
+<p class="meta"><strong>Camera Operator</strong> · Camera Op / YouTube · August 2025</p>
+<p class="note">Jimmy &amp; Aukieem challenge shoot. Short clip from the raw footage, plays in-page.</p>
+<p class="links"></p></article>
+<article class="card" data-cat="narrative">
+<div class="still placeholder" aria-hidden="true"><span>Narrative</span></div>
+<div class="cardhead"><span class="num">26</span><h3>Black Crow Film Productions</h3></div>
+<p class="meta"><strong>Co-Founder</strong> · Narrative · April 2024 – April 2025</p>
+<p class="note">Creative development, cinematography, and post-production for narrative and commercial projects, including Time Warden.</p>
+<p class="links"></p></article>
+<article class="card" data-cat="live">
+<div class="still placeholder" aria-hidden="true"><span>Live &amp; Stage</span></div>
+<div class="cardhead"><span class="num">27</span><h3>CSUDH University Library — Live Events</h3></div>
+<p class="meta"><strong>Live Event Camera Operator &amp; Editor</strong> · Live &amp; Stage · September 2023 – December 2024</p>
+<p class="note">Live events shot and edited for institutional use and archival purposes.</p>
+<p class="links"></p></article>
+<article class="card" data-cat="music">
+<div class="still placeholder" aria-hidden="true"><span>Music</span></div>
+<div class="cardhead"><span class="num">28</span><h3>Desgracia Band</h3></div>
+<p class="meta"><strong>Videographer &amp; Graphic Designer</strong> · Music · May 2021 – January 2024</p>
+<p class="note">Live music performance video plus logos, flyers, and social graphics.</p>
+<p class="links"><a href="https://youtube.com/@desgracia2349" target="_blank" rel="noopener">YouTube @desgracia2349 ↗</a><a href="https://www.instagram.com/xdesgraciax" target="_blank" rel="noopener">Instagram @xdesgraciax ↗</a></p></article>
+</div>
+</section>
+
+<section aria-labelledby="vlad-h">
+<h2 id="vlad-h" class="cond">Spotlight — Vlad &amp; Chris</h2>
+<p class="sub">Camera operator, PA, and pre-production (sourcing, set design, lighting, camera angling, decoration, props) on Vlad &amp; Chris videos since July 2025. The top 14 highlighted long-form videos total <strong class="orange">113M+ views</strong> (113,177,412 as of December 2026), including <strong>three videos over 10M views</strong>. Channel: 3.85M subscribers. A few highest-viewed and a few most recent are shown below — click any thumbnail to play in-page.</p>
+<h3 class="cond">Highest-viewed</h3>
+<div class="vladgrid">
+<div class="vladrow"><button type="button" class="yt" data-yt="aqsNLRm0Pg8" aria-label="Play Last To Leave Minecraft Bunker Wins $1,000! in page"><img loading="lazy" src="https://i.ytimg.com/vi/aqsNLRm0Pg8/hqdefault.jpg" alt="Last To Leave Minecraft Bunker Wins $1,000! thumbnail"><span class="play">▶</span></button><div><h4>Last To Leave Minecraft Bunker Wins $1,000!</h4><p class="meta">April 2026 · <strong class="orange">11.8M views</strong></p></div></div>
+<div class="vladrow"><button type="button" class="yt" data-yt="9DAE3iWlstA" aria-label="Play I Tested AI Experiments in page"><img loading="lazy" src="https://i.ytimg.com/vi/9DAE3iWlstA/hqdefault.jpg" alt="I Tested AI Experiments thumbnail"><span class="play">▶</span></button><div><h4>I Tested AI Experiments</h4><p class="meta">September 2026 · <strong class="orange">10.9M views</strong></p></div></div>
+<div class="vladrow"><button type="button" class="yt" data-yt="-_rpfUFaGBk" aria-label="Play Giant Board Game In Real Life! in page"><img loading="lazy" src="https://i.ytimg.com/vi/-_rpfUFaGBk/hqdefault.jpg" alt="Giant Board Game In Real Life! thumbnail"><span class="play">▶</span></button><div><h4>Giant Board Game In Real Life!</h4><p class="meta">May 2026 · <strong class="orange">10.0M views</strong></p></div></div>
+<div class="vladrow"><button type="button" class="yt" data-yt="Wag2FvvkoMA" aria-label="Play Best Hydro Dipping Art, Wins $1,000! in page"><img loading="lazy" src="https://i.ytimg.com/vi/Wag2FvvkoMA/hqdefault.jpg" alt="Best Hydro Dipping Art, Wins $1,000! thumbnail"><span class="play">▶</span></button><div><h4>Best Hydro Dipping Art, Wins $1,000!</h4><p class="meta">April 2026 · <strong class="orange">9.1M views</strong></p></div></div>
+</div>
+<h3 class="cond" style="margin-top:32px">Most recent</h3>
+<div class="vladgrid">
+<div class="vladrow"><button type="button" class="yt" data-yt="lmcGDybj3Ms" aria-label="Play I Tested Food That Shouldn&#x27;t Exist in page"><img loading="lazy" src="https://i.ytimg.com/vi/lmcGDybj3Ms/hqdefault.jpg" alt="I Tested Food That Shouldn&#x27;t Exist thumbnail"><span class="play">▶</span></button><div><h4>I Tested Food That Shouldn&#x27;t Exist</h4><p class="meta">December 2026 · <strong class="orange">2.1M views and climbing</strong></p></div></div>
+<div class="vladrow"><button type="button" class="yt" data-yt="L8athTR6eKU" aria-label="Play I Tested AI Experiments in page"><img loading="lazy" src="https://i.ytimg.com/vi/L8athTR6eKU/hqdefault.jpg" alt="I Tested AI Experiments thumbnail"><span class="play">▶</span></button><div><h4>I Tested AI Experiments</h4><p class="meta">November 2026 · <strong class="orange">5.1M views</strong></p></div></div>
+<div class="vladrow"><button type="button" class="yt" data-yt="29V0v-xg2S4" aria-label="Play I Recreated Cartoon Foods in page"><img loading="lazy" src="https://i.ytimg.com/vi/29V0v-xg2S4/hqdefault.jpg" alt="I Recreated Cartoon Foods thumbnail"><span class="play">▶</span></button><div><h4>I Recreated Cartoon Foods</h4><p class="meta">November 2026 · <strong class="orange">5.7M views</strong></p></div></div>
+<div class="vladrow"><button type="button" class="yt" data-yt="GhA9eE5VqTQ" aria-label="Play Last To Leave The Arcade Wins $1,000! in page"><img loading="lazy" src="https://i.ytimg.com/vi/GhA9eE5VqTQ/hqdefault.jpg" alt="Last To Leave The Arcade Wins $1,000! thumbnail"><span class="play">▶</span></button><div><h4>Last To Leave The Arcade Wins $1,000!</h4><p class="meta">November 2026 · <strong class="orange">5.5M views</strong></p></div></div>
+</div>
+<p class="vladmore" style="margin-top:24px">Also in the highlighted top 14: Last To Leave Cybertruck Keeps It! (8.3M) · I Tested AI Life Hacks! (8.3M) · I Painted Objects To Camouflage Them (8.0M) · Steal a Brainrot In REAL LIFE! (7.6M) · I Tested AI Scam Products (7.4M) · I Tested Viral TikTok Foods (6.9M) · I Tested Weird Food Combinations (6.7M) · I Tested AI Camping Gear (6.3M) · Best Car Art Wins $1,000! (6.1M) · I Tested Every Zack D. Films Video (5.8M).</p>
+<p class="links"><a href="https://www.youtube.com/@vladandchris1" target="_blank" rel="noopener">Vlad &amp; Chris on YouTube ↗</a></p>
+</section>
+
+<section aria-labelledby="host-h">
+<h2 id="host-h" class="cond">Spotlight — Live Hosting</h2>
+<p class="sub"><strong>Wolfpak (November – December 2026):</strong> $10,011.15 GMV and 229 orders across 9 tracked TikTok Shop livestreams (~$292/hr average) — $3,392 / 86 orders in four hours on Cyber Monday, a $2,164 Black Friday closing shift, cold restarts rebuilt to 4,600+ viewers, and incoming hosts trained on live. Hosting, demos, giveaways and auctions, plus camera, lighting, audio, and set design. Also live selling for Jivago Brands and Vanessa Rosella.</p>
+<div class="statbadges" aria-label="Wolfpak hosting results">
+<div><span class="n">$10,011</span><span class="l">GMV across 9 tracked Wolfpak shifts</span></div>
+<div><span class="n">229</span><span class="l">orders</span></div>
+<div><span class="n">~$292/hr</span><span class="l">average GMV per live hour</span></div>
+<div><span class="n">$3,392</span><span class="l">best shift — 86 orders in four hours, Cyber Monday</span></div>
+</div>
+<div class="hostvideos">
+<figure><video controls preload="metadata" poster="portfolio-assets/wolfpak-hosting-poster.jpg" src="portfolio-assets/wolfpak-hosting.mp4" aria-label="Fares hosting a Wolfpak TikTok Shop livestream"></video><figcaption>TikTok Live Host · Wolfpak — November – December 2026</figcaption></figure>
+<figure><video controls preload="metadata" poster="portfolio-assets/vanessa-hosting-poster.jpg" src="portfolio-assets/vanessa-hosting.mp4" aria-label="Fares hosting a Vanessa Rosella TikTok product video"></video><figcaption>Live Host · Vanessa Rosella</figcaption></figure>
+</div>
+<div class="hostgrid">
+<figure><img loading="lazy" src="portfolio-assets/wolfpak-host-1.jpg" alt="Fares hosting a Wolfpak TikTok Shop livestream"><figcaption>TikTok Live Host · Wolfpak</figcaption></figure>
+<figure><img loading="lazy" src="portfolio-assets/jivago-host.jpg" alt="Fares hosting a live selling stream"><figcaption>Live Selling Host · Jivago Brands</figcaption></figure>
+<figure><img loading="lazy" src="portfolio-assets/vanessa-host.jpg" alt="Fares hosting a Vanessa Rosella TikTok Shop livestream"><figcaption>Live Host · Vanessa Rosella</figcaption></figure>
+</div>
+<p class="caption">Wolfpak results from 9 tracked shifts, November – December 2026, including a $2,164 Black Friday closing shift.</p>
+</section>
+
+<section aria-labelledby="health-h">
+<h2 id="health-h" class="cond">HealthCorps × CHLA — Summit Clips</h2>
+<p class="sub">April 2026 · 2nd Annual Youth Leadership Summit, Children's Hospital Los Angeles. Summit-day social clips, shot by Fares. <a href="https://www.instagram.com/healthcorpsla" target="_blank" rel="noopener">Instagram @healthcorpsla ↗</a></p>
+<div class="grid">
+<video class="still" style="width:100%;aspect-ratio:16/9;background:#000" controls preload="metadata" poster="portfolio-assets/healthcorps-poster.jpg" src="portfolio-assets/healthcorps-01-summit-begins.mp4" aria-label="Summit begins clip"></video>
+<video class="still" style="width:100%;aspect-ratio:16/9;background:#000" controls preload="metadata" poster="portfolio-assets/healthcorps-poster.jpg" src="portfolio-assets/healthcorps-11-kendall-williamson-fireside.mp4" aria-label="Kendall Williamson fireside chat clip"></video>
+<video class="still" style="width:100%;aspect-ratio:16/9;background:#000" controls preload="metadata" poster="portfolio-assets/healthcorps-poster.jpg" src="portfolio-assets/healthcorps-14-closing.mp4" aria-label="Summit closing clip"></video>
+</div></section>
+
+<section aria-labelledby="bts-h">
+<h2 id="bts-h" class="cond">On Set — Time Warden BTS</h2>
+<p class="sub">Behind the scenes on Time Warden — Fares as Director of Photography, behind the camera on set.</p>
+<div class="btsgrid">
+<figure><img loading="lazy" src="portfolio-assets/bts-kitchen-camera-op.jpg" alt="Time Warden BTS — Fares operating a Sony cinema camera on a kitchen set"><figcaption>Time Warden BTS — Fares on camera, kitchen set</figcaption></figure>
+<figure><img loading="lazy" src="portfolio-assets/bts-timewarden-bedroom-set.jpg" alt="Time Warden BTS — crew and lighting on a bedroom set"><figcaption>Time Warden BTS — bedroom set</figcaption></figure>
+<figure><img loading="lazy" src="portfolio-assets/bts-timewarden-night-exterior.jpg" alt="Time Warden BTS — crew shooting a night exterior scene"><figcaption>Time Warden BTS — night exterior</figcaption></figure>
+</div>
+</section>
+
+<footer>
+<p class="big cond">Let's shoot<br>something.</p>
+<p class="sub">Videographer &amp; DP based in Southern California — narrative, music, product, YouTube camera operation, live events, and livestream hosting.</p>
+<nav class="crosslinks" aria-label="Fares Hamadneh links">
+<a href="resume-v5.pdf">Résumé</a>
+<a href="#top">Portfolio</a>
+<a href="https://www.linkedin.com/in/fares-hamadneh-183472213" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a href="https://www.youtube.com/@fareshamadneh2313" target="_blank" rel="noopener">YouTube ↗</a>
+<a href="https://www.instagram.com/chillfares" target="_blank" rel="noopener">Instagram @chillfares ↗</a>
+</nav>
+<p class="caption">© Fares Hamadneh · Reel 2026 · Draft v4 — not yet deployed</p>
+</footer>
+</div>
 <script>
-const CATS = [
-  { key: "all", label: "All" },
-  { key: "narrative", label: "Narrative" },
-  { key: "music", label: "Music" },
-  { key: "commercial", label: "Commercial & PSA" },
-  { key: "live", label: "Live & Stage" }
-];
-// Order = Fares's own ranking by quality. Keep it.
-const PROJECTS = [
-  { id: "XQ8lFZQVEg8", title: "All This Time, and Nothing", format: "Vertical short drama", role: "Solo project", cat: "narrative" },
-  { id: "FxaLpKIduik", title: "Suicide Prevention PSA", format: "Public service announcement", role: "Director of Photography", cat: "commercial" },
-  { id: "p483MmOt-1g", title: "Put It in Drive", format: "Short comedy drama", role: "Director of Photography", cat: "narrative" },
-  { id: "3Ioliif5Wjs", title: "Daylight", format: "Music video", role: "Director of Photography", cat: "music" },
-  { id: "uzzDwEbkhYU", title: "Let’s Circle Back", format: "Music video", role: "Assistant Camera", cat: "music" },
-  { id: "fUSCZIZkhF4", title: "Tradeswomen Archive 15th Anniversary", format: "Live event", role: "Camera Operator & Video Editor", cat: "live" },
-  { id: "yrhPbvo9YX0", title: "Ceremonies in Dark Old Men", format: "Stage play", role: "Director of Photography & Editor", cat: "live" },
-  { id: "7VS-cnOi5S4", title: "Edge of Discovery", format: "Short sci-fi drama", role: "VFX Assistant Editor", cat: "narrative" },
-  { id: "xzdCNLpOgkw", title: "Copycat", format: "Short drama", role: "Video Editor", cat: "narrative" },
-  { id: "Y2N3AujrWeI", title: "I Don’t Mind It", format: "Live song performance", role: "Director of Photography", cat: "music" },
-  { id: "I4sspkd1Ees", title: "Beat to My Song", format: "Short comedy", role: "Writer & Storyboard Artist", cat: "narrative" },
-  { id: "0eFzM5J7-_Q", title: "Skechers Ad", format: "Commercial", role: "Gaffer", cat: "commercial" },
-  { id: "OTt_dcLSuwE", title: "Transformer Skit", format: "Comedy skit", role: "Director of Photography & Actor", cat: "narrative", thumb: "hqdefault" }
-];
-const pad = n => String(n).padStart(2, "0");
-const watch = id => "https://www.youtube.com/watch?v=" + id;
-const thumb = p => "https://i.ytimg.com/vi/" + p.id + "/" + (p.thumb || "maxresdefault") + ".jpg";
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const catLabel = k => CATS.find(c => c.key === k).label;
-const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>';
-
-function frame(p, label, lazy) {
-  return '<button class="frame" type="button" data-id="' + p.id + '" aria-label="Play ' + esc(p.title) + '">' +
-    '<img ' + (lazy ? 'loading="lazy" ' : '') + 'src="' + thumb(p) + '" alt="Still from ' + esc(p.title) + '">' +
-    '<span class="play">' + PLAY + label + '</span></button>';
-}
-
-// Click a still to swap in the YouTube player (keeps the page fast: no player loads until asked).
-document.addEventListener("click", e => {
-  const b = e.target.closest("button.frame");
-  if (!b) return;
-  const p = PROJECTS.find(x => x.id === b.dataset.id);
-  const box = document.createElement("div");
-  box.className = "frame player";
-  box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + p.id + '?autoplay=1&rel=0&modestbranding=1" title="' + esc(p.title) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-  b.replaceWith(box);
+// Click-to-play YouTube facades (lazy: no iframe until clicked)
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-yt]'); if(!b) return;
+  var id=b.getAttribute('data-yt');
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+  f.title=b.getAttribute('aria-label')||'Video player';
+  f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true;
+  b.replaceWith(f);
 });
-
-// Feature: No. 01
-const f = PROJECTS[0];
-document.getElementById("feature").innerHTML = frame(f, "Watch the film", false) +
-  '<div class="feature-text"><div class="no">01</div><h2>' + esc(f.title) + '</h2>' +
-    '<p>A vertical short drama made as a solo project: every role on set and in the edit, start to finish.</p>' +
-    '<dl class="slate"><dt>Format</dt><dd>' + f.format + '</dd><dt>Role</dt><dd>' + f.role + '</dd><dt>Category</dt><dd>' + catLabel(f.cat) + '</dd></dl>' +
-    '<a class="yt" href="' + watch(f.id) + '" target="_blank" rel="noopener">Open on YouTube &#8599;</a></div>';
-
-// Filters
-const filtersEl = document.getElementById("filters");
-filtersEl.innerHTML = CATS.map(c => {
-  const n = c.key === "all" ? PROJECTS.length : PROJECTS.filter(p => p.cat === c.key).length;
-  return '<button type="button" id="f-' + c.key + '" data-cat="' + c.key + '" aria-pressed="false">' + esc(c.label) + '<sup>' + n + '</sup></button>';
-}).join("");
-
-const gridEl = document.getElementById("grid");
-function render(cat) {
-  const list = PROJECTS.map((p, i) => ({ ...p, rank: i + 1 }))
-    .filter(p => cat === "all" ? p.rank !== 1 : p.cat === cat);
-  gridEl.innerHTML = list.map(p =>
-    '<article class="card">' + frame(p, "Play", true) +
-      '<div class="head"><span class="no">' + pad(p.rank) + '</span><h4>' + esc(p.title) + '</h4>' +
-      '<span class="meta"><b>' + esc(p.role) + '</b> &middot; ' + esc(p.format) + ' &middot; <a href="' + watch(p.id) + '" target="_blank" rel="noopener">YouTube &#8599;</a></span></div></article>'
-  ).join("");
-  filtersEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
-}
-filtersEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) render(b.dataset.cat); });
-const h = location.hash.slice(1);
-render(CATS.some(c => c.key === h) ? h : "all");
-
-// Copy buttons
-document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
-  const el = document.getElementById(btn.dataset.copy);
-  const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1600); };
-  const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected"; setTimeout(() => btn.textContent = "Copy", 1600); };
-  try { navigator.clipboard.writeText(el.textContent).then(done, fallback); } catch (e) { fallback(); }
-}));
+// Category filters
+var pills=document.querySelectorAll('.pills button'), cards=document.querySelectorAll('.card');
+pills.forEach(function(p){p.addEventListener('click',function(){
+  pills.forEach(function(x){x.setAttribute('aria-pressed','false')});
+  p.setAttribute('aria-pressed','true');
+  var f=p.getAttribute('data-filter');
+  cards.forEach(function(c){c.hidden = f!=='all' && c.getAttribute('data-cat').split(' ').indexOf(f)===-1;});
+})});
 </script>
-</body>
-</html>
+</body></html>
